@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/nocturne-e01bb843-2694-435e-9bee-3a154fde442d/styles.css">
+<script src="_ds/nocturne-e01bb843-2694-435e-9bee-3a154fde442d/_ds_bundle.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<style>
+body{margin:0;background:var(--color-neutral-900,#0e1019);display:flex;justify-content:center;padding:48px 0;font-family:var(--font-body,Inter,sans-serif)}
+a{color:var(--color-accent-300,#c9c2ec);text-decoration:none}
+a:hover{color:var(--color-accent,#9184d9)}
+::-webkit-scrollbar{width:0;height:0}
+</style>
+</helmet>
+<x-import component-from-global-scope="IOSDevice" from="./ios-frame.jsx" dark="{{ true }}" hint-size="402px,874px">
+<div style="height:100%;display:flex;flex-direction:column;background:var(--color-bg);color:var(--color-text);font-family:var(--font-body)">
+  <!-- App header -->
+  <div style="padding:64px 20px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--color-neutral-800)">
+    <div class="lighten" style="height:30px;display:flex;align-items:center"><img src="https://www.mastershq.com.au/wp-content/uploads/2023/12/MastersHQ-logo-BANNER.png" alt="MastersHQ" style="height:44px;object-fit:contain"></div>
+    <button onClick="{{ goNotifs }}" style="position:relative;background:none;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md,8px);width:36px;height:36px;color:var(--color-text);cursor:pointer" style-hover="border-color:var(--color-accent)">
+      <i class="ph ph-bell" style="font-size:18px"></i>
+      <sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ true }}"><span style="position:absolute;top:6px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--color-accent)"></span></sc-if>
+    </button>
+  </div>
+
+  <div style="flex:1;overflow:auto;padding-bottom:96px">
+
+    <!-- HOME -->
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <div data-screen-label="Home">
+      <div style="padding:20px 20px 0">
+        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-300)">Next stage · Final</div>
+        <h1 style="font-family:var(--font-heading);font-weight:500;font-size:26px;line-height:1.15;margin:8px 0 4px">MastersHQ Championship 2026</h1>
+        <div style="font-size:13px;color:var(--color-neutral-300);display:flex;align-items:center;gap:6px"><i class="ph ph-map-pin"></i>Seaworks Williamstown · Aug 29–30</div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px">
+          <div style="background:linear-gradient(180deg,var(--color-neutral-800),var(--color-neutral-900));border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:10px 0;text-align:center"><div style="font-size:22px;font-weight:500;font-variant-numeric:tabular-nums">{{ cd.d }}</div><div style="font-size:10px;color:var(--color-neutral-400);text-transform:uppercase;letter-spacing:.1em">days</div></div>
+          <div style="background:linear-gradient(180deg,var(--color-neutral-800),var(--color-neutral-900));border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:10px 0;text-align:center"><div style="font-size:22px;font-weight:500;font-variant-numeric:tabular-nums">{{ cd.h }}</div><div style="font-size:10px;color:var(--color-neutral-400);text-transform:uppercase;letter-spacing:.1em">hrs</div></div>
+          <div style="background:linear-gradient(180deg,var(--color-neutral-800),var(--color-neutral-900));border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:10px 0;text-align:center"><div style="font-size:22px;font-weight:500;font-variant-numeric:tabular-nums">{{ cd.m }}</div><div style="font-size:10px;color:var(--color-neutral-400);text-transform:uppercase;letter-spacing:.1em">min</div></div>
+          <div style="background:linear-gradient(180deg,var(--color-neutral-800),var(--color-neutral-900));border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:10px 0;text-align:center"><div style="font-size:22px;font-weight:500;font-variant-numeric:tabular-nums">{{ cd.s }}</div><div style="font-size:10px;color:var(--color-neutral-400);text-transform:uppercase;letter-spacing:.1em">sec</div></div>
+        </div>
+      </div>
+
+      <sc-if value="{{ qualified }}" hint-placeholder-val="{{ true }}">
+      <div style="margin:16px 20px 0;border:1px solid var(--color-accent-700);background:var(--color-accent-900);border-radius:var(--radius-md);padding:14px 16px;display:flex;gap:12px;align-items:flex-start">
+        <i class="ph-fill ph-seal-check" style="color:var(--color-accent);font-size:20px;margin-top:1px"></i>
+        <div>
+          <div style="font-size:13.5px;font-weight:500">You're qualified — {{ division }} {{ ageGroup }}</div>
+          <div style="font-size:12px;color:var(--color-accent-200);margin-top:2px">Athlete check-in Friday Aug 28 · {{ checkinTime }}</div>
+        </div>
+      </div>
+      </sc-if>
+
+      <div style="display:flex;gap:8px;margin:16px 20px 0">
+        <button onClick="{{ goWorkouts }}" style="flex:1;background:none;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:12px 4px;color:var(--color-text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px" style-hover="border-color:var(--color-accent)"><i class="ph ph-barbell" style="font-size:20px;color:var(--color-accent)"></i>Workouts</button>
+        <button onClick="{{ goStandards }}" style="flex:1;background:none;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:12px 4px;color:var(--color-text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px" style-hover="border-color:var(--color-accent)"><i class="ph ph-list-checks" style="font-size:20px;color:var(--color-accent)"></i>Standards</button>
+        <button onClick="{{ goSeason }}" style="flex:1;background:none;border:1px solid var(--color-neutral-700);border-radius:var(--radius-md);padding:12px 4px;color:var(--color-text);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px" style-hover="border-color:var(--color-accent)"><i class="ph ph-calendar-dots" style="font-size:20px;color:var(--color-accent)"></i>Schedule</button>
+      </div>
+
+      <div style="padding:22px 20px 0">
+        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:10px">Latest</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <sc-for list="{{ notifs }}" as="n" hint-placeholder-count="3">
+            <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:12px 14px;display:flex;gap:12px;align-items:flex-start">
+              <i class="ph {{ n.icon }}" style="font-size:18px;color:var(--color-accent);margin-top:2px"></i>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:500;line-height:1.3">{{ n.title }}</div>
+                <div style="font-size:12px;color:var(--color-neutral-400);margin-top:2px;line-height:1.4">{{ n.body }}</div>
+              </div>
+              <div style="font-size:10.5px;color:var(--color-neutral-500);white-space:nowrap">{{ n.time }}</div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+      <div style="padding:20px;font-size:11px;color:var(--color-neutral-500);text-align:center">#mastershq · #dontbeoldbeepic</div>
+    </div>
+    </sc-if>
+
+    <!-- SEASON -->
+    <sc-if value="{{ isSeason }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Season" style="padding:20px">
+      <h1 style="font-family:var(--font-heading);font-weight:500;font-size:22px;margin:0 0 4px">2026 Championship Series</h1>
+      <div style="font-size:12.5px;color:var(--color-neutral-400);margin-bottom:18px">Individual · RX &amp; Intermediate · 5-year age brackets, 30–65+</div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ stages }}" as="st" hint-placeholder-count="4">
+          <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);overflow:hidden">
+            <button onClick="{{ st.toggle }}" style="width:100%;background:none;border:none;color:var(--color-text);cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:12px;text-align:left;font-family:var(--font-body)">
+              <div style="width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid {{ st.ringColor }};color:{{ st.iconColor }}"><i class="ph {{ st.icon }}" style="font-size:15px"></i></div>
+              <div style="flex:1">
+                <div style="font-size:14px;font-weight:500">{{ st.name }}</div>
+                <div style="font-size:11.5px;color:var(--color-neutral-400)">{{ st.dates }}</div>
+              </div>
+              <span class="tag {{ st.tagClass }}" style="font-size:10px">{{ st.status }}</span>
+              <i class="ph {{ st.chev }}" style="color:var(--color-neutral-500)"></i>
+            </button>
+            <sc-if value="{{ st.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 16px 14px 58px;font-size:12.5px;line-height:1.55;color:var(--color-neutral-300)">
+                <sc-for list="{{ st.lines }}" as="ln" hint-placeholder-count="3">
+                  <div style="display:flex;gap:8px;padding:3px 0"><span style="color:var(--color-accent);flex:none">·</span><span>{{ ln }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:16px;border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:16px">
+        <div style="font-size:13.5px;font-weight:500;margin-bottom:4px">Registration &amp; scores</div>
+        <div style="font-size:12px;color:var(--color-neutral-400);line-height:1.5;margin-bottom:12px">All registrations, score submission and leaderboards run through Competition Corner. Online Qualifier entry $39.95.</div>
+        <a class="btn btn-primary btn-block" href="https://competitioncorner.net/events/mastershq-online-qualifier-2026-21e8" target="_blank" rel="noopener">Open Competition Corner <i class="ph ph-arrow-square-out"></i></a>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- WORKOUTS -->
+    <sc-if value="{{ isWorkouts }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Workouts" style="padding:20px">
+      <h1 style="font-family:var(--font-heading);font-weight:500;font-size:22px;margin:0 0 4px">Online Qualifier workouts</h1>
+      <div style="font-size:12px;color:var(--color-neutral-400);margin-bottom:14px">Released Jan 16 · Scores closed Jan 31, 10pm AEST</div>
+      <div style="display:flex;gap:6px;margin-bottom:16px">
+        <sc-for list="{{ wdivs }}" as="d" hint-placeholder-count="3">
+          <button onClick="{{ d.pick }}" style="flex:1;padding:8px 0;border-radius:var(--radius-md);border:1px solid {{ d.border }};background:{{ d.bg }};color:{{ d.color }};font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body)">{{ d.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <sc-for list="{{ workouts }}" as="w" hint-placeholder-count="4">
+          <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:16px">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:2px">
+              <div style="font-family:var(--font-heading);font-size:16px;font-weight:500;color:var(--color-accent-300)">{{ w.code }}</div>
+              <div style="font-size:11px;color:var(--color-neutral-400)">{{ w.cap }}</div>
+            </div>
+            <div style="font-size:12px;color:var(--color-neutral-400);margin-bottom:8px">{{ w.format }}</div>
+            <sc-for list="{{ w.moves }}" as="m" hint-placeholder-count="3">
+              <div style="display:flex;gap:8px;font-size:13px;line-height:1.5;padding:1.5px 0"><span style="color:var(--color-accent);flex:none">·</span><span>{{ m }}</span></div>
+            </sc-for>
+            <sc-if value="{{ w.hasLoads }}" hint-placeholder-val="{{ false }}">
+              <table class="table" style="width:100%;margin-top:10px;font-size:11.5px">
+                <thead><tr><th style="text-align:left">Age</th><th style="text-align:left">{{ w.colA }}</th><th style="text-align:left">{{ w.colB }}</th></tr></thead>
+                <tbody>
+                  <sc-for list="{{ w.loads }}" as="r" hint-placeholder-count="2">
+                    <tr><td>{{ r.g }}</td><td>{{ r.a }}</td><td>{{ r.b }}</td></tr>
+                  </sc-for>
+                </tbody>
+              </table>
+            </sc-if>
+            <sc-if value="{{ w.note }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size:11.5px;color:var(--color-neutral-400);margin-top:8px;line-height:1.5"><i class="ph ph-info" style="color:var(--color-accent)"></i> {{ w.note }}</div>
+            </sc-if>
+            <div style="display:flex;gap:14px;margin-top:12px;font-size:12px">
+              <a href="{{ w.brief }}" target="_blank" rel="noopener"><i class="ph ph-file-text"></i> Brief</a>
+              <a href="{{ w.card }}" target="_blank" rel="noopener"><i class="ph ph-clipboard-text"></i> Scorecard</a>
+              <a href="{{ w.timer }}" target="_blank" rel="noopener"><i class="ph ph-timer"></i> WeTime timer</a>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top:14px;font-size:11.5px;color:var(--color-neutral-500);line-height:1.5">Scaled athletes may not place higher than an Intermediate athlete who completes the prescribed version.</div>
+    </div>
+    </sc-if>
+
+    <!-- STANDARDS -->
+    <sc-if value="{{ isStandards }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Standards" style="padding:20px">
+      <h1 style="font-family:var(--font-heading);font-weight:500;font-size:22px;margin:0 0 4px">Standards &amp; divisions</h1>
+      <div style="font-size:12px;color:var(--color-neutral-400);margin-bottom:16px">Movement standards, loads and video submission rules</div>
+
+      <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:16px;margin-bottom:18px">
+        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-300);margin-bottom:8px">Divisions · male &amp; female</div>
+        <div style="font-size:13px;line-height:1.6">
+          <div><span style="font-weight:500">RX (Advanced)</span> — the prescribed standard</div>
+          <div><span style="font-weight:500">Intermediate</span> — scaling options available</div>
+        </div>
+        <div style="font-size:12px;color:var(--color-neutral-400);margin-top:8px;line-height:1.55">Age brackets: 30–34, 35–39, 40–44, 45–49, 50–54, 55–59, 60–64, 65+. Age category is based on your age on Aug 29, 2026 — athletes must be 30+ on that date.</div>
+      </div>
+
+      <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:10px">Loads by division &amp; age</div>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <sc-for list="{{ sdivs }}" as="d" hint-placeholder-count="3">
+          <button onClick="{{ d.pick }}" style="flex:1;padding:8px 0;border-radius:var(--radius-md);border:1px solid {{ d.border }};background:{{ d.bg }};color:{{ d.color }};font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body)">{{ d.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;gap:6px;margin-bottom:12px">
+        <sc-for list="{{ sages }}" as="a" hint-placeholder-count="3">
+          <button onClick="{{ a.pick }}" style="flex:1;padding:6px 0;border-radius:999px;border:1px solid {{ a.border }};background:{{ a.bg }};color:{{ a.color }};font-size:11.5px;cursor:pointer;font-family:var(--font-body)">{{ a.label }}</button>
+        </sc-for>
+      </div>
+      <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:4px 16px 12px">
+        <table class="table" style="width:100%;font-size:12.5px">
+          <thead><tr><th style="text-align:left">Movement</th><th style="text-align:right">Load M / F</th></tr></thead>
+          <tbody>
+            <sc-for list="{{ stdLoads }}" as="r" hint-placeholder-count="6">
+              <tr><td>{{ r.m }}</td><td style="text-align:right;font-variant-numeric:tabular-nums">{{ r.l }}</td></tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <div style="font-size:11.5px;color:var(--color-neutral-400);margin-top:10px;line-height:1.55">{{ stdGym }}</div>
+        <sc-if value="{{ stdNote }}" hint-placeholder-val="{{ false }}">
+          <div style="font-size:11.5px;color:var(--color-accent-200);margin-top:6px;line-height:1.5">{{ stdNote }}</div>
+        </sc-if>
+      </div>
+
+      <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-400);margin:20px 0 10px">Movement standards explained</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <sc-for list="{{ movements }}" as="mv" hint-placeholder-count="6">
+          <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);overflow:hidden">
+            <button onClick="{{ mv.toggle }}" style="width:100%;background:none;border:none;color:var(--color-text);cursor:pointer;padding:11px 14px;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:500;text-align:left;font-family:var(--font-body)">{{ mv.name }}<i class="ph {{ mv.chev }}" style="color:var(--color-neutral-500)"></i></button>
+            <sc-if value="{{ mv.open }}" hint-placeholder-val="{{ false }}">
+              <div style="padding:0 14px 12px;font-size:12.5px;color:var(--color-neutral-300);line-height:1.55">
+                <sc-for list="{{ mv.points }}" as="p" hint-placeholder-count="3">
+                  <div style="display:flex;gap:8px;padding:2px 0"><span style="color:var(--color-accent);flex:none">·</span><span>{{ p }}</span></div>
+                </sc-for>
+              </div>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-400);margin:20px 0 10px">Video submission rules</div>
+      <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:14px 16px">
+        <sc-for list="{{ videoRules }}" as="v" hint-placeholder-count="5">
+          <div style="display:flex;gap:8px;font-size:12.5px;line-height:1.55;color:var(--color-neutral-300);padding:3px 0"><i class="ph ph-check" style="color:var(--color-accent);margin-top:3px;flex:none"></i><span>{{ v }}</span></div>
+        </sc-for>
+        <div style="font-size:11.5px;color:var(--color-neutral-400);margin-top:8px;line-height:1.5">Athletes completing workouts at an Official MastersHQ Host Gym with a judge present are exempt from the video requirement.</div>
+      </div>
+    </div>
+    </sc-if>
+
+    <!-- PROFILE -->
+    <sc-if value="{{ isProfile }}" hint-placeholder-val="{{ false }}">
+    <div data-screen-label="Profile" style="padding:20px">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px">
+        <div style="width:56px;height:56px;border-radius:50%;background:var(--color-accent-900);border:1px solid var(--color-accent-700);display:flex;align-items:center;justify-content:center;font-family:var(--font-heading);font-size:20px;color:var(--color-accent-200)">SM</div>
+        <div>
+          <div style="font-family:var(--font-heading);font-size:18px;font-weight:500">Sam Mitchell</div>
+          <div style="display:flex;gap:6px;margin-top:5px"><span class="tag tag-accent" style="font-size:10px">{{ division }}</span><span class="tag tag-neutral" style="font-size:10px">{{ ageGroup }}</span><span class="tag tag-outline" style="font-size:10px">VIC</span></div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-neutral-400);margin-bottom:10px">My season</div>
+      <div style="border:1px solid var(--color-neutral-800);border-radius:var(--radius-md);padding:16px;margin-bottom:16px;display:flex;flex-direction:column;gap:14px">
+        <sc-for list="{{ mySeason }}" as="s" hint-placeholder-count="4">
+          <div style="display:flex;gap:12px;align-items:flex-start">
+            <i class="ph {{ s.icon }}" style="font-size:18px;color:{{ s.color }};margin-top:1px"></i>
+            <div style="flex:1">
+              <div style="font-size:13px;font-weight:500">{{ s.name }}</div>
+              <div style="font-size:11.5px;color:var(--color-neutral-400)">{{ s.detail }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ qualified }}" hint-placeholder-val="{{ true }}">
+      <div style="border:1px solid var(--color-accent-700);background:var(--color-accent-900);border-radius:var(--radius-md);padding:14px 16px;margin-bottom:16px">
+        <div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent-300);margin-bottom:6px">Championship check-in</div>
+        <div style="font-size:13px;line-height:1.6">Friday Aug 28 · {{ checkinTime }}<br>Seaworks, Williamstown VIC</div>
+        <div style="font-size:12px;color:var(--color-accent-200);margin-top:6px">{{ compSession }}</div>
+      </div>
+      </sc-if>
+
+      <a class="btn btn-secondary btn-block" href="https://competitioncorner.net/events/mastershq-online-qualifier-2026-21e8" target="_blank" rel="noopener" style="margin-bottom:8px">Manage registration <i class="ph ph-arrow-square-out"></i></a>
+      <a class="btn btn-ghost btn-block" href="https://www.mastershq.com.au/leaderboard/" target="_blank" rel="noopener">View leaderboard</a>
+    </div>
+    </sc-if>
+  </div>
+
+  <!-- Tab bar -->
+  <div style="position:absolute;left:0;right:0;bottom:0;background:color-mix(in oklab,var(--color-bg) 82%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--color-neutral-800);display:flex;padding:8px 8px 26px;z-index:40">
+    <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
+      <button onClick="{{ t.pick }}" style="flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;color:{{ t.color }};font-family:var(--font-body)">
+        <i class="ph{{ t.weight }} {{ t.icon }}" style="font-size:21px"></i>
+        <span style="font-size:9.5px;letter-spacing:.02em">{{ t.label }}</span>
+      </button>
+    </sc-for>
+  </div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:500,&quot;height&quot;:980},&quot;division&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;RX&quot;,&quot;options&quot;:[&quot;RX&quot;,&quot;Intermediate&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Athlete&quot;},&quot;ageGroup&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;45–49&quot;,&quot;options&quot;:[&quot;30–34&quot;,&quot;35–39&quot;,&quot;40–44&quot;,&quot;45–49&quot;,&quot;50–54&quot;,&quot;55–59&quot;,&quot;60–64&quot;,&quot;65+&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Athlete&quot;},&quot;qualified&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Athlete&quot;}}">
+class Component extends DCLogic {
+  state = { tab: 'home', wdiv: 'RX', sdiv: 'RX', sage: 0, openStage: 2, openMove: null, cd: { d: '00', h: '00', m: '00', s: '00' } };
+  componentDidMount() { this.tick(); this._iv = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this._iv); }
+  tick() {
+    let ms = new Date('2026-08-29T06:30:00+10:00') - Date.now();
+    if (ms < 0) ms = 0;
+    const p = (n) => String(n).padStart(2, '0');
+    this.setState({ cd: { d: p(Math.floor(ms / 864e5)), h: p(Math.floor(ms / 36e5) % 24), m: p(Math.floor(ms / 6e4) % 60), s: p(Math.floor(ms / 1e3) % 60) } });
+  }
+  renderVals() {
+    const S = this.state, set = (o) => () => this.setState(o);
+    const division = this.props.division ?? 'RX';
+    const ageGroup = this.props.ageGroup ?? '45\u201349';
+    const qualified = this.props.qualified ?? true;
+    const checkinTime = division === 'RX' ? '5:45 \u2013 6:30 PM' : '5:00 \u2013 5:45 PM';
+    const compSession = division === 'RX' ? 'RX athletes compete in the afternoon sessions, Sat & Sun 6:30 AM \u2013 6:00 PM.' : 'Intermediate athletes compete in the morning sessions, Sat & Sun 6:30 AM \u2013 6:00 PM.';
+
+    const notifs = [
+      { icon: 'ph-megaphone', title: 'Championship heat schedule live', body: 'Check-in times and session blocks for Seaworks Williamstown are now posted.', time: '2h' },
+      { icon: 'ph-trophy', title: 'Semi Final results final', body: 'Top 3 per age category & division from every state/country advance to the Championship.', time: '3w' },
+      { icon: 'ph-airplane-tilt', title: 'World Fitness Project invites', body: 'Top RX athlete (M & F) 35\u201355+ at the Championship earns a direct invite to Copenhagen, Dec 17\u201320.', time: '4w' },
+    ];
+
+    const stageDefs = [
+      { name: 'Online Qualifier', dates: 'Jan 16 \u2013 31 \u00b7 4 workouts \u00b7 done anywhere', status: 'Complete', done: true, lines: ['Workouts released on the MHQ website, Instagram & Facebook', 'Scores + video submitted via Competition Corner by Jan 31, 10pm AEST', 'Entry fee $39.95', 'Top 8 per division & age category in every State/Region advance'] },
+      { name: 'Semi Finals', dates: 'Mar \u2013 Jun \u00b7 State & regional events', status: 'Complete', done: true, lines: ['VIC: Mar 21 (INT) | 22 (RX) \u2014 Aus Fitness Expo', 'QLD: Anchor Fitness \u2014 Jun 27', 'NSW: BHD Fitness \u2014 Jun 27', 'SA: CrossFit Mount Barker \u2014 Jun 21', 'ACT: CrossFit SFS, Hume \u2014 Jun 28', 'WA: Injustice CrossFit \u2014 Jun 20', 'NZ: CrossFit D-Day \u2014 Jun 13', 'NT, TAS & International: online submission Jun 22\u201329', 'Top 3 per age category & division from every state/country advance'] },
+      { name: 'MHQ Championship', dates: 'Aug 29\u201330 \u00b7 Seaworks Williamstown VIC', status: 'Next up', done: false, lines: ['Athlete check-in Friday Aug 28: Intermediate 5:00\u20135:45 PM, RX 5:45\u20136:30 PM', 'Competition days Sat & Sun, 6:30 AM \u2013 6:00 PM', 'Intermediate compete mornings, RX afternoons', 'Presentation Sunday 6:00 PM onsite', 'After party Sunday from 6:30 PM'] },
+      { name: 'World Fitness Project Finals', dates: 'Dec 17\u201320 \u00b7 Copenhagen, Denmark', status: 'Invite only', done: false, lines: ['Top RX athlete (M & F) from 35\u201339, 40\u201344, 45\u201349, 50\u201354 & 55+ at the Championship receives a direct invitation', 'Features the newly launched Masters age group divisions'] },
+    ];
+    const stages = stageDefs.map((s, i) => ({
+      ...s, open: S.openStage === i, toggle: set({ openStage: S.openStage === i ? null : i }),
+      icon: s.done ? 'ph-check' : (i === 2 ? 'ph-flag-checkered' : 'ph-globe-hemisphere-west'),
+      ringColor: s.done ? 'var(--color-neutral-600)' : 'var(--color-accent)',
+      iconColor: s.done ? 'var(--color-neutral-400)' : 'var(--color-accent)',
+      tagClass: s.done ? 'tag-neutral' : 'tag-accent',
+      chev: S.openStage === i ? 'ph-caret-up' : 'ph-caret-down',
+    }));
+
+    const briefs = {
+      w1: 'https://www.canva.com/design/DAG-PcKFOEs/s613-JqnqwB6bmxN34f_1g/view', w2rx: 'https://www.canva.com/design/DAG-Y19nB00/U5ss9dw6Qb2njOuUol57vA/view', w2int: 'https://www.canva.com/design/DAG-cxYZsOo/WlVD7PjNgseO4C7oGIAHKQ/view', w3rx: 'https://www.canva.com/design/DAG-c8Ty__k/PLKI754FfhwN392JKzuNbQ/view', w3int: 'https://www.canva.com/design/DAG-derEDDU/4IUbv1LzGvR3ytG2sFKccQ/view', w4: 'https://www.canva.com/design/DAG-eJNtz5s/2kHtQnOQgHo-j2Ytpnc1-w/view',
+    };
+    const cards = { w1: 'https://www.mastershq.com.au/wp-content/uploads/2026/01/MHQ_26.1-2.pdf', w2: 'https://www.mastershq.com.au/wp-content/uploads/2026/01/MHQ_26.2.pdf', w3: 'https://www.mastershq.com.au/wp-content/uploads/2026/01/MHQ_26.3-2.pdf', w4: 'https://www.mastershq.com.au/wp-content/uploads/2026/01/MHQ_26.4.pdf' };
+    const timer = (n) => 'https://wetime.io/competitions/mastershq-online-qualifier/timers/mhq-26-' + n;
+    const wd = S.wdiv;
+    const w2 = {
+      RX: { moves: ['Part A \u2014 AMRAP 7 min: 9 Cleans + 9 Lateral Burpees Over Bar', 'Rest 2 minutes', 'Part B \u2014 For time (9 min cap): 21\u201315\u20139 Deadlifts + Handstand Push-Ups'], colB: 'Deadlift \u00b7 HSPU', loads: [{ g: '30\u201354', a: '60 / 40 kg', b: '100 / 70 kg \u00b7 ground' }, { g: '55+', a: '45 / 30 kg', b: '80 / 55 kg \u00b7 ABMAT' }], brief: briefs.w2rx },
+      INT: { moves: ['Part A \u2014 AMRAP 7 min: 9 Cleans + 9 Lateral Burpees Over Bar', 'Rest 2 minutes', 'Part B \u2014 For time (9 min cap): 21\u201315\u20139 Deadlifts + Elevated Handstand Push-Ups'], colB: 'Deadlift \u00b7 HSPU', loads: [{ g: '30\u201354', a: '45 / 30 kg', b: '80 / 55 kg \u00b7 ABMAT' }, { g: '55+', a: '35 / 20 kg', b: '60 / 40 kg \u00b7 ABMAT' }], brief: briefs.w2int },
+      SC: { moves: ['Part A \u2014 AMRAP 7 min: 9 Cleans + 9 Lateral Burpees Over Bar', 'Rest 2 minutes', 'Part B \u2014 For time (9 min cap): 21\u201315\u20139 Deadlifts + Double DB Shoulder to Overhead'], colB: 'Deadlift \u00b7 DB S2OH', loads: [{ g: '30\u201354', a: '35 / 20 kg', b: '60 / 40 kg \u00b7 DB 15/10' }, { g: '55+', a: '30 / 15 kg', b: '40 / 30 kg \u00b7 DB 10/5' }], brief: briefs.w2int },
+    }[wd];
+    const w3 = {
+      RX: { moves: ['Ascending ladder: 40 Double-Unders + 10 Chest-to-Bar Pull-Ups', 'Every 3rd round: +3 Bar Muscle-Ups'], note: '60+: 10 Pull-Ups each round, +3 Chest-to-Bar every 3rd round. Tiebreak: time at completion of 3rd round of C2B.', brief: briefs.w3rx },
+      INT: { moves: ['Ascending ladder: 40 Double-Unders + 8 Pull-Ups', 'Every 3rd round: +3 Toes-to-Bar'], note: 'Tiebreak: time at completion of the 3rd round of pull-ups.', brief: briefs.w3int },
+      SC: { moves: ['Ascending ladder: 40 Single-Unders + 10 Ring Rows', 'Every 3rd round: +3 Knee Raises'], note: 'Tiebreak: time at completion of the 3rd round of ring rows.', brief: briefs.w3int },
+    }[wd];
+    const workouts = [
+      { code: 'MHQ 26.1', cap: 'Cap 22:00', format: '4 rounds for time \u00b7 all divisions', moves: ['20 / 16 Calorie Row (M/F)', '30 Wall Balls', '20 Double Dumbbell Step-Ups'], hasLoads: false, note: null, brief: briefs.w1, card: cards.w1, timer: timer(1) },
+      { code: 'MHQ 26.2a & 2b', cap: 'A 7:00 \u00b7 B cap 9:00', format: 'Couplet + rest + descending triplet', moves: w2.moves, hasLoads: true, colA: 'Clean', colB: w2.colB, loads: w2.loads, note: null, brief: w2.brief, card: cards.w2, timer: timer(2) },
+      { code: 'MHQ 26.3', cap: 'Cap 10:00', format: 'Ascending ladder', moves: w3.moves, hasLoads: false, note: w3.note, brief: w3.brief, card: cards.w3, timer: timer(3) },
+      { code: 'MHQ 26.4', cap: '5:00 window', format: 'Max lift \u00b7 all divisions', moves: ['1-Rep Max Snatch \u2014 5 minutes to establish a 1RM'], hasLoads: false, note: null, brief: briefs.w4, card: cards.w4, timer: timer(4) },
+    ];
+    const segBtn = (active) => ({ border: active ? 'var(--color-accent)' : 'var(--color-neutral-700)', bg: active ? 'var(--color-accent-900)' : 'transparent', color: active ? 'var(--color-accent-200)' : 'var(--color-neutral-300)' });
+    const wdivs = [['RX', 'RX'], ['INT', 'Intermediate'], ['SC', 'Scaled']].map(([k, label]) => ({ label, pick: set({ wdiv: k }), ...segBtn(wd === k) }));
+
+    const STD = {
+      RX: [
+        { label: '30\u201354', loads: [['Kettlebell Swing', '24 / 16 kg'], ['Wall Ball', '9 / 6 kg'], ['Snatch (Power/Full)', '50 / 35 kg'], ['Clean (Power/Full)', '60 / 45 kg'], ['Jerk', '60 / 45 kg'], ['Thrusters', '40 / 30 kg']], gym: 'Also: Burpee, Row, Assault Bike, Run, Swim, Sit-Up, Double Under, Box Jump 24/20", Pull-Up, Chest-to-Bar, Toes-to-Bar, Handstand Push-Up, Rope Climb, Bar/Ring Muscle-Up, Squats & Pistols (varied).', note: null },
+        { label: '55\u201364', loads: [['Kettlebell Swing', '24 / 16 kg'], ['Wall Ball', '9 / 6 kg'], ['Snatch (Power/Full)', '45 / 30 kg'], ['Clean (Power/Full)', '55 / 40 kg'], ['Jerk', '55 / 40 kg'], ['Thrusters', '45 / 30 kg']], gym: 'Also: Burpee, Row, Assault Bike, Run, Swim, Sit-Ups, Double Unders, Box Jump 24/20", Pull-Up, Chest-to-Bar, Toes-to-Bar, Rope Climb, Bar/Ring Muscle-Up, Squats & Pistols (varied).', note: 'Handstand Push-Ups on ABMAT. Box jumps & burpees: may step.' },
+        { label: '65+', loads: [['Kettlebell Swing', '20 / 16 kg'], ['Wall Ball', '9 / 6 kg'], ['Snatch (Power/Full)', '40 / 25 kg'], ['Clean (Power/Full)', '50 / 35 kg'], ['Jerk', '50 / 35 kg'], ['Thrusters', '35 / 25 kg']], gym: 'Also: Row, Assault Bike, Run, Swim, Sit-Ups, Double Unders, Pull-Up, Chest-to-Bar, Toes-to-Bar, Rope Climb, Bar/Ring Muscle-Up, Squats (varied).', note: 'Burpees & box jumps 24/20": may step. Handstand Push-Ups on ABMAT.' },
+      ],
+      INT: [
+        { label: '30\u201354', loads: [['Kettlebell Swing', '24 / 16 kg'], ['Wall Ball', '9 / 6 kg'], ['Snatch (Power/Full)', '45 / 30 kg'], ['Clean (Power/Full)', '55 / 40 kg'], ['Jerk', '55 / 40 kg'], ['Thrusters', '35 / 25 kg']], gym: 'Also: Burpee, Row, Assault Bike, Run, Swim, Sit-Up, Double Under, Box Jump 24/20", Pull-Up, Chest-to-Bar, Toes-to-Bar, Rope Climb, Squats (varied).', note: 'Handstand Push-Ups on ABMAT.' },
+        { label: '55\u201364', loads: [['Kettlebell Swing', '24 / 16 kg'], ['Wall Ball', '9 / 6 kg'], ['Snatch (Power/Full)', '40 / 25 kg'], ['Clean (Power/Full)', '50 / 35 kg'], ['Jerk', '50 / 35 kg'], ['Thrusters', '40 / 25 kg']], gym: 'Also: Burpee, Row, Assault Bike, Run, Swim, Sit-Ups, Double Unders, Box Jump 24/20", Pull-Up, Chest-to-Bar, Toes-to-Bar, Rope Climb, Squats (varied).', note: 'Handstand Push-Ups on ABMAT.' },
+        { label: '65+', loads: [['Kettlebell Swing', '16 / 12 kg'], ['Wall Ball', '6 / 3 kg'], ['Snatch (Power/Full)', '35 / 20 kg'], ['Clean (Power/Full)', '45 / 30 kg'], ['Jerk', '45 / 30 kg'], ['Thrusters', '30 / 20 kg']], gym: 'Also: Row, Assault Bike, Run, Swim, Sit-Ups, Double Unders, Pull-Up, Chest-to-Bar, Toes-to-Bar, Rope Climb, Squats (varied).', note: 'Burpees & box jumps: may step. Handstand Push-Ups on ABMAT.' },
+      ],
+      SC: [
+        { label: '30\u201349', loads: [['Kettlebell Swing', '16 / 12 kg'], ['Wall Ball', '9/6 or 6/3 kg'], ['Snatch (Power/Full)', '35 / 25 kg'], ['Clean (Power/Full)', '40 / 25 kg'], ['Jerk', '40 / 25 kg'], ['Thrusters', '30 / 20 kg']], gym: 'Also: Burpee (may step), Row, Assault Bike, Run, Swim, Sit-Up, Single Skip, Step-Up, Ring Row, Squat, Leg/Knee Raise.', note: null },
+        { label: '55\u201364', loads: [['Kettlebell Swing', '16 / 12 kg'], ['Wall Ball', '6 / 3 kg'], ['Snatch (Power/Full)', '30 / 20 kg'], ['Clean (Power/Full)', '40 / 25 kg'], ['Jerk', '40 / 25 kg'], ['Thrusters', '30 / 20 kg']], gym: 'Also: Burpee (may step), Row, Assault Bike, Run, Swim, Sit-Up, Single Skip, Step-Up, Ring Row, Squat (varied), Leg/Knee Raise.', note: null },
+        { label: '65+', loads: [['Kettlebell Swing', '12 / 9 kg'], ['Wall Ball', '6 / 3 kg'], ['Snatch (Power/Full)', '25 / 15 kg'], ['Clean (Power/Full)', '30 / 20 kg'], ['Jerk', '30 / 20 kg'], ['Thrusters', '25 / 15 kg']], gym: 'Also: Burpee (may step and down), Row, Assault Bike, Run, Swim, Sit-Up, Single Skip, Step-Up, Ring Row, Squat, Knee Raise.', note: null },
+      ],
+    };
+    const sd = S.sdiv, sgroups = STD[sd], sage = Math.min(S.sage, sgroups.length - 1), sg = sgroups[sage];
+    const sdivs = [['RX', 'RX'], ['INT', 'Intermediate'], ['SC', 'Scaling options']].map(([k, label]) => ({ label, pick: set({ sdiv: k, sage: 0 }), ...segBtn(sd === k) }));
+    const sages = sgroups.map((g, i) => ({ label: g.label, pick: set({ sage: i }), ...segBtn(sage === i) }));
+    const stdLoads = sg.loads.map(([m, l]) => ({ m, l }));
+
+    const MOVES = [
+      ['Thruster', ['Barbell starts from the ground \u2014 power clean into a thruster, or full squat clean into the thruster.', 'Hip crease below the top of the knee at the bottom; knees, hips and arms fully extended at the top with the bar over mid-foot.', 'Front squat + push press permitted; a push jerk is a no-rep.']],
+      ['Wall Ball', ['Ball taken from the bottom of a squat, hip crease below the knee.', 'Centre of the ball must hit at or above the specified target height \u2014 lower or missing the wall is a no-rep.']],
+      ['Chest-to-Bar Pull-Up', ['Arms fully extended at the bottom.', 'Chest clearly makes contact with the bar below the collarbone at the top.', 'Any pull-up style is allowed provided standards are met.']],
+      ['Bar Muscle-Up', ['Begins in a dead hang with arms fully extended, feet off the ground.', 'At the top, elbows fully locked out while supporting yourself above the bar.']],
+      ['Toes-to-Bar', ['From a full hang, both feet touch the bar together, inside the hands.', 'Arms and hips fully extended at the bottom; feet brought back behind the line of the bar.']],
+      ['Handstand Push-Up', ['Hands within a 36" \u00d7 24" box on the floor.', 'Starts at the top of a handstand, arms locked out, heels on the wall; head touches the ground at the bottom.', 'Kipping allowed. ABMAT permitted for RX 55\u201365+.']],
+      ['Burpee Over Bar (Lateral)', ['Performed side-on to the bar; chest and hips touch the ground at the bottom.', 'Jump with both feet over the bar. Intermediate and RX 55\u201365+ may step over.']],
+      ['Box Jump', ['Two-foot jump onto the box; hips and knees open fully in control on top.', 'Intermediate and RX 55\u201365+ may step up. Jump or step down.']],
+      ['Deadlift', ['Bar starts on and touches the ground between reps; arms straight throughout.', 'Knees and hips fully extended at the top, shoulders behind the bar.', 'Hands outside the knees \u2014 sumo not allowed. Belts permitted.']],
+      ['Double Under', ['Rope passes twice around the body in a forward motion with one jump.', 'Rope must clear the feet twice for the rep to count.']],
+      ['Kettlebell Swing', ['Hips and knees fully extended at the top, arms straight, ears visible.', 'Bell passes behind the mid-foot at the bottom; no high-pull and press out.']],
+      ['Power Clean', ['Bar travels from the ground to the shoulders, received above a parallel squat.', 'Finishes racked on the shoulders, elbows in front of the bar, hips and knees fully extended.']],
+    ];
+    const movements = MOVES.map(([name, points], i) => ({ name, points, open: S.openMove === i, toggle: set({ openMove: S.openMove === i ? null : i }), chev: S.openMove === i ? 'ph-caret-up' : 'ph-caret-down' }));
+
+    const videoRules = [
+      'State your name, age, category, division and state before starting; show all equipment and loads on camera.',
+      'A running clock must be visible for the entire workout (WeTime app recommended).',
+      'Stay in frame for the full workout \u2014 videos must be uncut and unedited, with a time & date stamp.',
+      'Film from an angle where all movements are clearly visible; fisheye lenses are rejected.',
+      'Altered equipment or movements result in penalties.',
+    ];
+
+    const mySeason = [
+      { icon: 'ph-check-circle', color: 'var(--color-neutral-400)', name: 'Online Qualifier', detail: '4 workouts submitted \u00b7 Top 8 \u2014 advanced' },
+      { icon: 'ph-check-circle', color: 'var(--color-neutral-400)', name: 'VIC Semi Final \u00b7 Aus Fitness Expo', detail: 'Top 3 in ' + division + ' ' + ageGroup + ' \u2014 qualified' },
+      { icon: 'ph-flag-checkered', color: 'var(--color-accent)', name: 'MHQ Championship', detail: 'Aug 29\u201330 \u00b7 Seaworks Williamstown' },
+      { icon: 'ph-airplane-tilt', color: 'var(--color-neutral-500)', name: 'World Fitness Project Finals', detail: 'Copenhagen \u00b7 top RX athlete per age group' },
+    ];
+
+    const TABS = [['home', 'ph-house', 'Home'], ['season', 'ph-calendar-dots', 'Season'], ['workouts', 'ph-barbell', 'Workouts'], ['standards', 'ph-list-checks', 'Standards'], ['profile', 'ph-user', 'Profile']];
+    const tabs = TABS.map(([k, icon, label]) => ({ label, icon, weight: S.tab === k ? '-fill' : '', color: S.tab === k ? 'var(--color-accent)' : 'var(--color-neutral-400)', pick: set({ tab: k }) }));
+
+    return {
+      cd: S.cd, tabs, notifs, stages, wdivs, workouts, sdivs, sages, stdLoads, stdGym: sg.gym, stdNote: sg.note, movements, videoRules, mySeason,
+      division, ageGroup, qualified, checkinTime, compSession, hasUnread: true,
+      isHome: S.tab === 'home', isSeason: S.tab === 'season', isWorkouts: S.tab === 'workouts', isStandards: S.tab === 'standards', isProfile: S.tab === 'profile',
+      goNotifs: set({ tab: 'home' }), goWorkouts: set({ tab: 'workouts' }), goStandards: set({ tab: 'standards' }), goSeason: set({ tab: 'season' }),
+    };
+  }
+}
+</script>
+</body>
+</html>
