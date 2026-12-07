@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: gym whiteboard, friendly and direct. IDEA: the comp board on the box wall, a race bib per event.
+/* VOICE: gym whiteboard, friendly and direct. IDEA: the comp board on the box wall, one card per event.
    PICTURE: the list of comps itself, each with a big tear-off date block. COLOUR: Goldfields blue to green band from the logo, white ground, deep navy ink.
    TYPE: Archivo Narrow for dates and titles, Archivo for text. LAYOUT: brand band with logo, comp cards in one column, gym tools below. */
 :root{color-scheme:light dark;--bg:light-dark(#f4f8f9,#0d1a21);--ink:light-dark(#0f2430,#e8f1f4);--card:light-dark(#fff,#13252f);--line:light-dark(#d9e5ea,#25404d);--mute:light-dark(#506671,#9db4bf);
@@ -78,7 +78,7 @@ form .full{grid-column:1/-1}
 <div class="logo"><img id="logo" alt="Ballarat Goldfields CrossFit logo" width="128" height="128"></div>
 <div><div class="gym" id="gymName">Ballarat Goldfields CrossFit</div>
 <h1>Comp Board</h1>
-<p>Find your comp, add your name, race day and wave time. Raced already? Pop your finish time in so we can cheer it.</p>
+<p>Find your comp and add your name, the day you're on and your heat or wave time. Once you've done it, pop your score or finish time in so we can cheer it.</p>
 <div class="status" id="status">Loading the board…</div></div>
 </div></header>
 
@@ -98,7 +98,7 @@ form .full{grid-column:1/-1}
 <div id="adminBox" hidden>
 <h2>Send it to your athletes</h2>
 <p class="note">Anyone with the link can open the board and add themselves. No login needed. Paste this into your members group:</p>
-<textarea id="invite">Hey team, our comp board is up! Open the link, find your comp and add your name, race day and wave time. Once you have raced, pop your finish time in so we can all celebrate it. Any comp missing? Let me know and I will add it.</textarea>
+<textarea id="invite">Hey team, our comp board is up! Open the link, find your comp and add your name, the day you're on and your heat or wave time. Once you have competed, pop your score or finish time in so we can all celebrate it. Any comp missing? Let me know and I will add it.</textarea>
 <div class="row"><button type="button" id="copyInvite">Copy message</button><button type="button" class="ghost" id="lockBtn">Lock gym tools</button><span class="note" id="copied"></span></div>
 </div>
 </div></section>
@@ -168,16 +168,18 @@ function athRow(e){
   <div style="text-align:right">${e.result?`<span class="res">${esc(e.result)}</span>`:''}${can?`<div><button class="mini" type="button" data-act="editE" data-id="${esc(e.id)}">Edit</button><button class="mini" type="button" data-act="delE" data-id="${esc(e.id)}">${S.armDel==='e'+e.id?'Tap to remove':'Remove'}</button></div>`:''}</div></div>`;
 }
 
+const isRace=c=>/hyrox|deka|running/i.test(c.kind||'');
 function entryForm(c){
+  const race=isRace(c);
   const e=S.editEntry&&S.editEntry.comp===c.id?S.editEntry:{name:store.get('cb-name','')};
   const opts=daysOf(c).map(d=>`<option value="${esc(d.date)}"${e.day===d.date?' selected':''}>${esc(fmt(d.date,{weekday:'long',day:'numeric',month:'short'}))}</option>`).join('');
   return `<form class="entry" data-comp="${esc(c.id)}">
-  <div class="full"><h3 style="font-size:22px">${e.id?'Edit entry':'Add your race'}</h3></div>
+  <div class="full"><h3 style="font-size:22px">${e.id?'Edit entry':(race?'Add your race':'Add yourself')}</h3></div>
   <label>Athlete name<input name="name" required maxlength="80" value="${esc(e.name)}" autocomplete="name"></label>
-  <label>Race day<select name="day"><option value="">Not sure yet</option>${opts}</select></label>
-  <label>Wave or start time<input name="wave" type="time" value="${esc(e.wave)}"></label>
+  <label>${race?'Race day':'Competing on'}<select name="day"><option value="">Not sure yet</option>${opts}</select></label>
+  <label>${race?'Wave or start time':'Heat time'}<input name="wave" type="time" value="${esc(e.wave)}"></label>
   <label>Division<input name="division" maxlength="60" placeholder="e.g. Women's Open, Mixed Doubles" value="${esc(e.division)}"></label>
-  <label>Finish time or score<input name="result" maxlength="20" placeholder="e.g. 1:12:45" value="${esc(e.result)}"></label>
+  <label>${race?'Finish time':'Score or placing'}<input name="result" maxlength="20" placeholder="${race?'e.g. 1:12:45':'e.g. 3rd RX'}" value="${esc(e.result)}"></label>
   <label>Partner or notes<input name="notes" maxlength="120" value="${esc(e.notes)}"></label>
   <div class="full row"><button class="go" type="submit">${e.id?'Save changes':'Add me'}</button>${e.id?'<button type="button" data-act="cancelE">Cancel</button>':''}<span class="msg" data-msg></span></div>
   ${e.id?'':'<p class="note full">This phone remembers your entry so you can edit it later. Using a different phone? Ask a coach to update it.</p>'}
@@ -205,7 +207,7 @@ function compForm(){
   const c=S.editComp||{days:[{date:'',info:''}]};
   const kinds=['CrossFit','HYROX','DEKA','Weightlifting','Running','Functional fitness','Other'];
   const rows=(c.days&&c.days.length?c.days:[{date:'',info:''}]).map(d=>`<div class="full dayrow">
-   <label>Date<input type="date" name="dDate" value="${esc(d.date)}"></label><label>Times and sessions<input name="dInfo" value="${esc(d.info)}" placeholder="e.g. Starts 7:30am, Open waves morning"></label><button type="button" data-act="rmDay">Remove</button></div>`).join('');
+   <label>Date<input type="date" name="dDate" value="${esc(d.date)}"></label><label>Times and sessions<input name="dInfo" value="${esc(d.info)}" placeholder="e.g. Starts 7:30am, RX heats in the afternoon"></label><button type="button" data-act="rmDay">Remove</button></div>`).join('');
   $('compForm').innerHTML=`<form class="compf" style="margin-bottom:18px">
   <div class="full"><h3 style="font-size:22px">${c.id?'Edit competition':'New competition'}</h3></div>
   <label class="full">Competition name<input name="name" required maxlength="100" value="${esc(c.name)}"></label>
