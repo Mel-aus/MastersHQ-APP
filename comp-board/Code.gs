@@ -208,7 +208,7 @@ const SEED_COMPS = [
   {
     id: 'hells-bells-2027', name: 'Hells Bells Mixed Pairs', kind: 'CrossFit',
     venue: 'CrossFit Bells Beach, 14b Castles Drive, Torquay', link: 'https://competitioncorner.net/events/19847',
-    notes: 'Male/female pairs. Divisions: Rx, Intermediate, Everyday, Masters 40+. Heat times TBC.',
+    notes: 'Male/female pairs. Divisions: Rx, Intermediate, Everyday, Masters 40+. Heat times TBC.\nRegistration closes 30 December.',
     days: [
       { date: '2027-01-09', info: 'Starts 7:30am. Heat times TBC' },
       { date: '2027-01-10', info: 'Finishes around 4:30pm. Heat times TBC' }
@@ -222,6 +222,12 @@ const SEED_COMPS = [
       { date: '2027-01-15', info: 'Entries and workouts open 7:00am AEDT' },
       { date: '2027-02-01', info: 'Scores close 10:00pm' }
     ]
+  },
+  {
+    id: 'og-teams-throwdown-2027', name: 'The OG Teams Throwdown', kind: 'CrossFit',
+    venue: 'CrossFit OG and FarmDog Brewing, Ocean Grove', link: 'https://competitioncorner.net/events/22859/details',
+    notes: 'Teams of 4 (MMFF), Intermediate and RX, with events inside and outside the gym. $440 per team.\nRegistration closes 15 January.',
+    days: [ { date: '2027-01-26', info: 'Australia Day public holiday. Times TBC' } ]
   },
   {
     id: 'bgc-hyrox-sim-27-1', name: 'BGC HYROX Sim 27.1', kind: 'HYROX',
@@ -265,9 +271,9 @@ const SEED_COMPS = [
   },
   {
     id: 'diggers-oath-2027', name: 'The Diggers Oath', kind: 'CrossFit',
-    venue: 'PerFit, 9/903 Doveton St North, Ballarat North', link: '',
-    notes: 'Same sex pairs (M/M and F/F) over two days, around ANZAC Day. Beginner to open level, with Open, Masters 35 to 42, Masters 43 to 49 and Legends 50+ divisions based on previous years.\nDates come from an event listing and are still to be confirmed. Registration has been through Competition Corner in past years.',
-    days: [ { date: '2027-04-24', info: 'Saturday. Times TBC' }, { date: '2027-04-25', info: 'Sunday, ANZAC Day. Times TBC' } ]
+    venue: 'PerFit CrossFit, 9/903 Doveton St North, Ballarat North', link: 'https://competitioncorner.net/events/23261/details',
+    notes: 'Same sex pairs (M/M and F/F), one big day on the eve of ANZAC Day. Divisions: Beginner to Intermediate, RX and Masters 40+. $220 per team, with a $3,000 prize pool for the top RX and Masters teams.\nRegistration is open now and closes 17 April.',
+    days: [ { date: '2027-04-24', info: 'Saturday. Heat times TBC' } ]
   },
   {
     id: 'crossfit-open-2027', name: 'CrossFit Open 2027', kind: 'CrossFit',
@@ -288,7 +294,7 @@ const SEED_COMPS = [
   {
     id: 'expo-games-melbourne-2027', name: 'EXPO Games Melbourne', kind: 'CrossFit',
     venue: 'AusFitness Expo, Melbourne Convention and Exhibition Centre', link: 'https://competitioncorner.net/events/22444',
-    notes: 'Live pairs competition on the show floor at the AusFitness Expo. FF and MM pairs, Intermediate and RX. Same arena as the MastersHQ Victorian Semi Final, run as a separate competition. Come compete, volunteer or cheer on our crew.',
+    notes: 'Live pairs competition on the show floor at the AusFitness Expo. FF and MM pairs, Intermediate and RX, capped at 24 pairs per division. $218 per pair, and you get free entry to the Expo all weekend. Registration closes 2 April.\nSame arena as the MastersHQ Victorian Semi Final, run as a separate competition. Come compete, volunteer or cheer on our crew.',
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
   },
   {
