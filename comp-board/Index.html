@@ -63,7 +63,9 @@ form.entry,form.compf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))
 form .full{grid-column:1/-1}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .msg{font-size:14px;font-weight:600;color:var(--warn)}
+.heats{display:grid;gap:8px;margin-top:4px}.heat{display:grid;grid-template-columns:minmax(0,12em) auto;gap:8px;align-items:center}.heat .mini{margin:0}
 .dayrow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:10px;align-items:end}
+@media(max-width:600px){.ath{grid-template-columns:4.5em minmax(0,1fr)}.ath>div:last-child{grid-column:2;text-align:left!important;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ath>div:last-child .mini:first-child{margin-left:0}}
 @media(max-width:600px){form.entry,form.compf{grid-template-columns:minmax(0,1fr)}.date{width:72px}.head{gap:12px}.dayrow{grid-template-columns:minmax(0,1fr) auto}.dayrow label:nth-child(2){grid-column:1/-1;grid-row:2}}
 
 .gymtools{background:var(--soft);border-top:1px solid var(--line)}
@@ -160,15 +162,18 @@ function dateBlock(c){
 const entriesFor=cid=>S.entries.filter(e=>e.comp===cid);
 const byWave=(a,b)=>(a.wave||'99')<(b.wave||'99')?-1:1;
 
+const heats=e=>String(e.wave||'').split(/[,\s]+/).filter(t=>/^\d{1,2}:\d{2}$/.test(t)).sort();
+const heatText=e=>heats(e).map(t12).join(', ');
 function athRow(e){
-  const can=S.owner||!!keys()[e.id];
-  const sub=[e.division,e.notes].filter(Boolean).map(esc).join(' · ');
-  return `<div class="ath"><div class="t">${esc(t12(e.wave))||'<span class="note">TBC</span>'}</div>
+  const can=S.owner||!!keys()[e.id],hs=heats(e);
+  const sub=[e.team?'Team '+e.team:'',hs.length>1?'Heats '+heatText(e):'',[e.division,e.notes].filter(Boolean).join(' · ')].filter(Boolean).map(esc).join('<br>');
+  return `<div class="ath"><div class="t">${hs.length?esc(t12(hs[0])):'<span class="note">TBC</span>'}</div>
   <div><div class="n">${esc(e.name)}</div>${sub?`<div class="s">${sub}</div>`:''}</div>
   <div style="text-align:right">${e.result?`<span class="res">${esc(e.result)}</span>`:''}${can?`<div><button class="mini" type="button" data-act="editE" data-id="${esc(e.id)}">Edit</button><button class="mini" type="button" data-act="delE" data-id="${esc(e.id)}">${S.armDel==='e'+e.id?'Tap to remove':'Remove'}</button></div>`:''}</div></div>`;
 }
 
 const isRace=c=>/hyrox/i.test(c.kind||'');
+const heatInput=t=>`<div class="heat"><input name="wave" type="time" aria-label="Heat time" value="${esc(t)}"><button type="button" class="mini" data-act="rmHeat" aria-label="Remove this heat">Remove</button></div>`;
 function entryForm(c){
   const race=isRace(c);
   const e=S.editEntry&&S.editEntry.comp===c.id?S.editEntry:{name:store.get('cb-name','')};
@@ -176,8 +181,9 @@ function entryForm(c){
   return `<form class="entry" data-comp="${esc(c.id)}">
   <div class="full"><h3 style="font-size:22px">${e.id?'Edit entry':(race?'Add your race':'Add yourself')}</h3></div>
   <label>Athlete name<input name="name" required maxlength="80" value="${esc(e.name)}" autocomplete="name"></label>
+  <label>Team name<input name="team" maxlength="60" placeholder="If you have one" value="${esc(e.team)}"></label>
   <label>${race?'Race day':'Competing on'}<select name="day"><option value="">Not sure yet</option>${opts}</select></label>
-  <label>${race?'Wave or start time':'Heat time'}<input name="wave" type="time" value="${esc(e.wave)}"></label>
+  ${race?`<label>Wave or start time<input name="wave" type="time" value="${esc(heats(e)[0]||'')}"></label>`:`<div class="full"><label>Heat times</label><div class="heats">${(heats(e).length?heats(e):['']).map(heatInput).join('')}</div><button type="button" class="mini" style="margin:8px 0 0" data-act="addHeat">Add another heat</button></div>`}
   <label>Division<input name="division" maxlength="60" placeholder="e.g. Women's Open, Mixed Doubles" value="${esc(e.division)}"></label>
   <label>${race?'Finish time':'Score or placing'}<input name="result" maxlength="20" placeholder="${race?'e.g. 1:12:45':'e.g. 3rd RX'}" value="${esc(e.result)}"></label>
   <label>Partner or notes<input name="notes" maxlength="120" value="${esc(e.notes)}"></label>
@@ -236,6 +242,8 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(pend&&!typing()){pen
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   if(a==='toggle'){S.open=S.open===id?null:id;S.editEntry=null;S.armDel=null;render();return}
+  if(a==='addHeat'){const w=b.previousElementSibling;w.insertAdjacentHTML('beforeend',heatInput(''));w.lastElementChild.querySelector('input').focus();return}
+  if(a==='rmHeat'){const w=b.closest('.heats');if(w.children.length>1)b.closest('.heat').remove();else w.querySelector('input').value='';return}
   if(a==='cancelE'){S.editEntry=null;render();return}
   if(a==='editE'){S.editEntry=S.entries.find(e=>e.id===id)||null;render();document.querySelector('form.entry input')?.focus();return}
   if(a==='delE'){
@@ -245,7 +253,7 @@ document.addEventListener('click',async ev=>{
     catch(e){setStatus(e.message||'Could not remove that entry. Try again.');render()}return}
   if(a==='copyList'){
     const c=S.comps.find(x=>x.id===id),ents=entriesFor(id),lines=[c.name];
-    for(const d of daysOf(c)){const l=ents.filter(e=>e.day===d.date).sort(byWave);if(l.length){lines.push('',fmt(d.date,{weekday:'long',day:'numeric',month:'short'}));l.forEach(e=>lines.push((e.wave?t12(e.wave)+'  ':'')+e.name+(e.division?' ('+e.division+')':'')+(e.result?'  '+e.result:'')))}}
+    for(const d of daysOf(c)){const l=ents.filter(e=>e.day===d.date).sort(byWave);if(l.length){lines.push('',fmt(d.date,{weekday:'long',day:'numeric',month:'short'}));l.forEach(e=>lines.push((heats(e).length?heatText(e)+'  ':'')+e.name+(e.team?' ['+e.team+']':'')+(e.division?' ('+e.division+')':'')+(e.result?'  '+e.result:'')))}}
     const tb=ents.filter(e=>!daysOf(c).some(d=>d.date===e.day));if(tb.length){lines.push('','Day TBC');tb.forEach(e=>lines.push(e.name))}
     const note=document.querySelector(`[data-copy="${CSS.escape(id)}"]`);
     try{await navigator.clipboard.writeText(lines.join('\n'));note.textContent='Copied'}catch{note.textContent='Copy was blocked by the browser'}return}
@@ -285,10 +293,11 @@ document.addEventListener('submit',async ev=>{
     try{const r=await call('saveComp',c,S.pin);S.showCompForm=false;S.editComp=null;S.open=r.id;compForm();await load()}
     catch(e){btn.disabled=false;msg.textContent=e.message||'Could not save. Try again.'}
     return}
-  const g=n=>f.elements[n].value.trim();
+  const g=n=>(f.elements[n]?.value||'').trim();
   const name=g('name');if(!name){msg.textContent='Add your name.';return}
   const editing=S.editEntry&&S.editEntry.comp===f.dataset.comp?S.editEntry:null;
-  const e={id:editing?editing.id:'',comp:f.dataset.comp,name,day:g('day'),wave:g('wave'),division:g('division'),result:g('result'),notes:g('notes')};
+  const wave=[...f.querySelectorAll('[name=wave]')].map(i=>i.value).filter(Boolean).sort().join(', ');
+  const e={id:editing?editing.id:'',comp:f.dataset.comp,name,team:g('team'),day:g('day'),wave,division:g('division'),result:g('result'),notes:g('notes')};
   btn.disabled=true;
   try{const r=await call('saveEntry',e,editing?(keys()[editing.id]||''):'',S.pin);
     if(r&&r.key){const k=keys();k[r.id]=r.key;store.set('cb-keys',k)}

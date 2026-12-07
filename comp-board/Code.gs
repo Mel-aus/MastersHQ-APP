@@ -13,7 +13,7 @@ const SETTINGS = {
 /* ---- End of settings. You don't need to change anything below this line. ---- */
 
 const COMP_COLS = ['id', 'name', 'kind', 'venue', 'link', 'notes', 'days', 'updated'];
-const ENTRY_COLS = ['id', 'comp', 'name', 'day', 'wave', 'division', 'result', 'notes', 'ts', 'key'];
+const ENTRY_COLS = ['id', 'comp', 'name', 'team', 'day', 'wave', 'division', 'result', 'notes', 'ts', 'key'];
 const MAX_ENTRIES = 3000;
 
 function doGet() {
@@ -60,7 +60,8 @@ function saveEntry(e, key, pin) {
   return locked_(() => {
     const sh = sheet_('Entries', ENTRY_COLS);
     const clean = {
-      comp: str_(e.comp, 80), name: str_(e.name, 80), day: str_(e.day, 10), wave: str_(e.wave, 5),
+      comp: str_(e.comp, 80), name: str_(e.name, 80), team: str_(e.team, 60), day: str_(e.day, 10),
+      wave: String(e.wave || '').split(/[,\s]+/).filter(t => /^\d{1,2}:\d{2}$/.test(t)).slice(0, 10).join(', '),
       division: str_(e.division, 60), result: str_(e.result, 20), notes: str_(e.notes, 120)
     };
     if (!clean.name) throw new Error('Add your name.');
