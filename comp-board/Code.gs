@@ -195,7 +195,7 @@ function hash_(key) {
 const SEED_COMPS = [
   {
     id: 'hyrox-melbourne-2026', name: 'HYROX Melbourne', kind: 'HYROX',
-    venue: 'Melbourne Convention and Exhibition Centre, South Wharf', link: 'https://hyrox.com',
+    venue: 'Melbourne Convention and Exhibition Centre, South Wharf', link: 'https://hyrox.com/event/hyrox-melbourne/',
     notes: 'Session times below are from the provisional schedule. Exact wave times come with your ticket, so add yours once you have it.',
     days: [
       { date: '2026-12-09', info: "Morning: Men's Open, Men's Adaptive, Men's Doubles Open\nAfternoon: Women's Doubles Open, Women's Open, Women's Adaptive\nLate afternoon/evening: Mixed Doubles" },
@@ -217,17 +217,35 @@ const SEED_COMPS = [
   {
     id: 'mhq-online-qualifier-2027', name: 'MastersHQ Online Qualifier', kind: 'CrossFit',
     venue: 'Online, done here at the gym', link: 'https://www.mastershq.com.au/',
-    notes: 'For masters athletes 30+. Workouts are done at the gym and scores and video go in through Competition Corner. Top athletes go through to the Semi Finals.\nPick the day you plan to do it, or leave it as not sure yet.',
+    notes: 'For masters athletes 30+, RX and Intermediate, five-year age groups. Entry $42.50. Workouts are done at the gym and scores and video go in through Competition Corner. Top athletes go through to the Semi Finals.\nPick the day you plan to do it, or leave it as not sure yet.',
     days: [
       { date: '2027-01-15', info: 'Entries and workouts open 7:00am AEDT' },
       { date: '2027-02-01', info: 'Scores close 10:00pm' }
     ]
   },
   {
-    id: 'bgc-hyrox-sim-2027', name: 'Goldfields HYROX Sim', kind: 'HYROX',
-    venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://ballaratgoldfieldscrossfit.com/',
-    notes: 'Our in-house HYROX simulation. Full sim in Open, Pro and Doubles, plus an Open Half option.',
-    days: [ { date: '2027-02-07', info: 'Starts 9:00am. Heat times to come' } ]
+    id: 'bgc-hyrox-sim-27-1', name: 'BGC HYROX Sim 27.1', kind: 'HYROX',
+    venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23101/details',
+    notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Open now. Heats are seeded from the HYROX time you enter.',
+    days: [ { date: '2027-02-07', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
+  },
+  {
+    id: 'bgc-hyrox-sim-27-2', name: 'BGC HYROX Sim 27.2', kind: 'HYROX',
+    venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23105/details',
+    notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Opens 7am Sun 7 Feb. Heats are seeded from the HYROX time you enter.',
+    days: [ { date: '2027-05-23', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
+  },
+  {
+    id: 'bgc-hyrox-sim-27-3', name: 'BGC HYROX Sim 27.3', kind: 'HYROX',
+    venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23107/details',
+    notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Opens 7am Sun 23 May. Heats are seeded from the HYROX time you enter.',
+    days: [ { date: '2027-09-12', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
+  },
+  {
+    id: 'bgc-hyrox-sim-27-4', name: 'BGC HYROX Sim 27.4', kind: 'HYROX',
+    venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23108/details',
+    notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Opens 7am Sun 12 Sep. Heats are seeded from the HYROX time you enter.',
+    days: [ { date: '2027-11-07', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
   },
   {
     id: 'crossfit-open-2027', name: 'CrossFit Open 2027', kind: 'CrossFit',
@@ -246,9 +264,21 @@ const SEED_COMPS = [
     days: ['2027-03-31', '2027-04-01', '2027-04-02', '2027-04-03', '2027-04-04', '2027-04-05'].map(d => ({ date: d, info: 'Sessions TBC' }))
   },
   {
+    id: 'expo-games-melbourne-2027', name: 'EXPO Games Melbourne', kind: 'CrossFit',
+    venue: 'AusFitness Expo, Melbourne Convention and Exhibition Centre', link: 'https://competitioncorner.net/events/22444',
+    notes: 'Live pairs competition on the show floor at the AusFitness Expo. FF and MM pairs, Intermediate and RX. Come compete, volunteer or cheer on our crew.',
+    days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
+  },
+  {
+    id: 'expo-games-sydney-2027', name: 'EXPO Games Sydney', kind: 'CrossFit',
+    venue: 'AusFitness Expo, ICC Sydney, Darling Harbour', link: 'https://competitioncorner.net/events/22443',
+    notes: 'Back inside the AusFitness Expo Sydney. Divisions and schedule to be announced.',
+    days: [ { date: '2027-09-18', info: 'Times TBC' }, { date: '2027-09-19', info: 'Times TBC' } ]
+  },
+  {
     id: 'mhq-semi-vic-2027', name: 'MastersHQ Victorian Semi Final', kind: 'CrossFit',
     venue: 'AusFitness Expo, Melbourne', link: 'https://www.mastershq.com.au/competitions/',
-    notes: 'For athletes who qualify through the Online Qualifier. Dates and venue to be confirmed.',
+    notes: 'For athletes who qualify through the Online Qualifier. Semi Finals run March to June across 11 regions. Victorian date and venue to be confirmed.',
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
   },
   {
