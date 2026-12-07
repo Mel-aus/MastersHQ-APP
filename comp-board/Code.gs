@@ -282,6 +282,18 @@ const SEED_COMPS = [
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
   },
   {
+    id: 'butterfly-effect-wodonga-2027', name: 'Butterfly Effect Wodonga', kind: 'Functional fitness',
+    venue: 'CrossFit TMA, Wodonga', link: 'https://www.butterflyeffectcomp.com/events/wodonga',
+    notes: 'Women only, teams of 3, four workouts in one day. Divisions: Hybrid, Intermediate and Advanced. $120 per athlete.\nRegistration opens Thu 10 Dec, 5:00pm AEDT. Spots are limited per division.',
+    days: [ { date: '2027-06-12', info: 'Times TBC' } ]
+  },
+  {
+    id: 'butterfly-effect-melbourne-2027', name: 'Butterfly Effect Melbourne', kind: 'Functional fitness',
+    venue: 'CFM Functional Training, Melbourne', link: 'https://www.butterflyeffectcomp.com/events/butterfly-effect-melbourne',
+    notes: 'Women only, teams of 3, four workouts on your division day. $120 per athlete.\nRegistration opens Thu 10 Dec, 5:00pm AEDT. Spots are limited per division.',
+    days: [ { date: '2027-07-17', info: 'Saturday: Elevate and Intermediate' }, { date: '2027-07-18', info: 'Sunday: Masters 35+, Hybrid and Advanced' } ]
+  },
+  {
     id: 'mhq-championship-2027', name: 'MastersHQ Championship', kind: 'CrossFit',
     venue: 'Seaworks, Williamstown', link: 'https://www.mastershq.com.au/',
     notes: 'Invite only, for athletes who qualify through the Semi Finals.',
