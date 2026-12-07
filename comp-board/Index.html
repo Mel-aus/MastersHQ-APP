@@ -203,7 +203,7 @@ function compCard(c){
 function compForm(){
   if(!S.owner||!S.showCompForm){$('compForm').innerHTML='';return}
   const c=S.editComp||{days:[{date:'',info:''}]};
-  const kinds=['CrossFit','HYROX','Weightlifting','Running','Functional fitness','Other'];
+  const kinds=['CrossFit','HYROX','DEKA','Weightlifting','Running','Functional fitness','Other'];
   const rows=(c.days&&c.days.length?c.days:[{date:'',info:''}]).map(d=>`<div class="full dayrow">
    <label>Date<input type="date" name="dDate" value="${esc(d.date)}"></label><label>Times and sessions<input name="dInfo" value="${esc(d.info)}" placeholder="e.g. Starts 7:30am, Open waves morning"></label><button type="button" data-act="rmDay">Remove</button></div>`).join('');
   $('compForm').innerHTML=`<form class="compf" style="margin-bottom:18px">

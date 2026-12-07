@@ -248,6 +248,28 @@ const SEED_COMPS = [
     days: [ { date: '2027-11-07', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
   },
   {
+    id: 'deka-melbourne-2027', name: 'DEKA Melbourne Trifecta Weekend', kind: 'DEKA',
+    venue: 'Caribbean Park, Scoresby', link: 'https://au.spartan.com/en/races/melbourne-deka-2027',
+    notes: 'Three days of DEKA. Do one race or chase the Quadfecta by doing all four in one weekend.',
+    days: [
+      { date: '2027-02-05', info: 'Friday: DEKA FIT ULTRA (25km, 50 zones)' },
+      { date: '2027-02-06', info: 'Saturday: DEKA FIT (5km, 10 zones)' },
+      { date: '2027-02-07', info: 'Sunday: DEKA MILE and DEKA STRONG' }
+    ]
+  },
+  {
+    id: 'deka-mile-ballarat-2027', name: 'DEKA MILE Ballarat', kind: 'DEKA',
+    venue: 'FitQuest 360, Delacombe', link: 'https://au.spartan.com/en/race/find-race',
+    notes: 'A local DEKA MILE right here in Ballarat. Check the Spartan site for wave times and tickets.',
+    days: [ { date: '2027-02-27', info: 'Times TBC' } ]
+  },
+  {
+    id: 'diggers-oath-2027', name: 'The Diggers Oath', kind: 'CrossFit',
+    venue: 'PerFit, 9/903 Doveton St North, Ballarat North', link: '',
+    notes: 'Same sex pairs (M/M and F/F) over two days, around ANZAC Day. Beginner to open level, with Open, Masters 35 to 42, Masters 43 to 49 and Legends 50+ divisions based on previous years.\nDates come from an event listing and are still to be confirmed. Registration has been through Competition Corner in past years.',
+    days: [ { date: '2027-04-24', info: 'Saturday. Times TBC' }, { date: '2027-04-25', info: 'Sunday, ANZAC Day. Times TBC' } ]
+  },
+  {
     id: 'crossfit-open-2027', name: 'CrossFit Open 2027', kind: 'CrossFit',
     venue: 'Online, done here at the gym', link: 'https://games.crossfit.com/open/overview',
     notes: 'Registration opens 7 January at games.crossfit.com. One workout a week for three weeks. Each one drops early Friday morning our time (Thursday in the US).\nAdd yourself to the week you are doing, and pop your score in as the finish time.',
