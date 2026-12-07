@@ -168,7 +168,7 @@ function athRow(e){
   <div style="text-align:right">${e.result?`<span class="res">${esc(e.result)}</span>`:''}${can?`<div><button class="mini" type="button" data-act="editE" data-id="${esc(e.id)}">Edit</button><button class="mini" type="button" data-act="delE" data-id="${esc(e.id)}">${S.armDel==='e'+e.id?'Tap to remove':'Remove'}</button></div>`:''}</div></div>`;
 }
 
-const isRace=c=>/hyrox|deka|running/i.test(c.kind||'');
+const isRace=c=>/hyrox/i.test(c.kind||'');
 function entryForm(c){
   const race=isRace(c);
   const e=S.editEntry&&S.editEntry.comp===c.id?S.editEntry:{name:store.get('cb-name','')};
