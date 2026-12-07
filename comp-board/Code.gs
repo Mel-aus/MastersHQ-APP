@@ -266,7 +266,7 @@ const SEED_COMPS = [
   {
     id: 'expo-games-melbourne-2027', name: 'EXPO Games Melbourne', kind: 'CrossFit',
     venue: 'AusFitness Expo, Melbourne Convention and Exhibition Centre', link: 'https://competitioncorner.net/events/22444',
-    notes: 'Live pairs competition on the show floor at the AusFitness Expo. FF and MM pairs, Intermediate and RX. Come compete, volunteer or cheer on our crew.',
+    notes: 'Live pairs competition on the show floor at the AusFitness Expo. FF and MM pairs, Intermediate and RX. Same arena as the MastersHQ Victorian Semi Final, run as a separate competition. Come compete, volunteer or cheer on our crew.',
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
   },
   {
@@ -277,8 +277,8 @@ const SEED_COMPS = [
   },
   {
     id: 'mhq-semi-vic-2027', name: 'MastersHQ Victorian Semi Final', kind: 'CrossFit',
-    venue: 'AusFitness Expo, Melbourne', link: 'https://www.mastershq.com.au/competitions/',
-    notes: 'For athletes who qualify through the Online Qualifier. Semi Finals run March to June across 11 regions. Victorian date and venue to be confirmed.',
+    venue: 'AusFitness Expo, Melbourne Convention and Exhibition Centre', link: 'https://www.mastershq.com.au/competitions/',
+    notes: 'For masters athletes who qualify through the Online Qualifier. Runs in the same arena as EXPO Games Melbourne, as a separate competition.',
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
   },
   {
