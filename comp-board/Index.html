@@ -71,6 +71,8 @@ form .full{grid-column:1/-1}
 form.hy .for-doubles,form.hy .for-relay,form.hy .for-pair{display:none}
 form.hy[data-fmt=Doubles] .for-doubles,form.hy[data-fmt=Relay] .for-relay{display:block}form.hy[data-fmt=Doubles] .for-pair,form.hy[data-fmt=Relay] .for-pair{display:inline}
 .mates input{margin-top:6px}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:6px}
+.board{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--blue);color:var(--blue);font-weight:600;text-decoration:none}
 .cheers{grid-column:1/-1}@media(min-width:601px){.cheers{grid-column:2/-1}}
 .cheer-btn{min-height:36px;padding:0 14px;border-radius:999px;font-size:14px;color:var(--blue);background:none;border-color:var(--line)}
 .cheer-btn.has{background:var(--soft);border-color:transparent}
@@ -276,7 +278,7 @@ function compCard(c){
   return `<article class="comp"><button class="head" type="button" data-act="toggle" data-id="${esc(c.id)}" aria-expanded="${open}">
   ${dateBlock(c)}<div><h3>${esc(c.name)}</h3><div class="meta">${c.kind?`<span class="chip${isHy?' hy':''}">${esc(c.kind)}</span>`:''}${c.venue?`<span>${esc(c.venue)}</span>`:''}<span class="count">${ents.length?ents.length+' from the gym':'Be the first in'}</span></div></div></button>
   ${open?`<div class="body">
-   ${c.notes||c.link?`<div>${c.notes?`<p style="margin:0 0 6px;white-space:pre-line">${esc(c.notes)}</p>`:''}${/^https:\/\//.test(c.link||'')?`<a href="${esc(c.link)}" target="_blank" rel="noopener">Official event page</a>`:''}</div>`:''}
+   ${c.notes||c.link||c.leaderboard?`<div>${c.notes?`<p style="margin:0 0 6px;white-space:pre-line">${esc(c.notes)}</p>`:''}<div class="links">${/^https:\/\//.test(c.leaderboard||'')?`<a class="board" href="${esc(c.leaderboard)}" target="_blank" rel="noopener">Leaderboard</a>`:''}${/^https:\/\//.test(c.link||'')?`<a href="${esc(c.link)}" target="_blank" rel="noopener">Official event page</a>`:''}</div></div>`:''}
    <div class="days">${byDay||'<p class="empty">Days to be added.</p>'}${tbc.length?`<div class="day"><h4>Day not confirmed yet</h4>${tbc.map(athRow).join('')}</div>`:''}</div>
    ${entryForm(c)}
    <div class="row"><button type="button" data-act="copyList" data-id="${esc(c.id)}">Copy athlete list</button>${S.owner?`<button type="button" data-act="editC" data-id="${esc(c.id)}">Edit comp</button><button type="button" data-act="delC" data-id="${esc(c.id)}">${S.armDel==='c'+c.id?'Tap again to delete':'Delete comp'}</button>`:''}<span class="note" data-copy="${esc(c.id)}"></span></div>
@@ -294,7 +296,8 @@ function compForm(){
   <label class="full">Competition name<input name="name" required maxlength="100" value="${esc(c.name)}"></label>
   <label>Type<select name="kind">${kinds.map(k=>`<option${c.kind===k?' selected':''}>${k}</option>`).join('')}</select></label>
   <label>Venue and town<input name="venue" maxlength="120" value="${esc(c.venue)}"></label>
-  <label class="full">Event link (https)<input name="link" type="url" maxlength="300" value="${esc(c.link)}"></label>
+  <label>Event link (https)<input name="link" type="url" maxlength="300" value="${esc(c.link)}"></label>
+  <label>Leaderboard link (https)<input name="leaderboard" type="url" maxlength="300" value="${esc(c.leaderboard)}"></label>
   <label class="full">Notes for athletes<textarea name="notes" rows="2" maxlength="600">${esc(c.notes)}</textarea></label>
   ${rows}
   <div class="full row"><button type="button" data-act="addDay">Add another day</button></div>
@@ -360,7 +363,7 @@ $('pinForm').onsubmit=async ev=>{ev.preventDefault();const p=$('pin').value.trim
 function readCompForm(f){
   const g=n=>f.elements[n]?.value.trim()||'';
   const days=[...f.querySelectorAll('.dayrow')].map(r=>({date:r.querySelector('[name=dDate]').value,info:r.querySelector('[name=dInfo]').value.trim()}));
-  return {...(S.editComp||{}),name:g('name'),kind:g('kind'),venue:g('venue'),link:g('link'),notes:g('notes'),days};
+  return {...(S.editComp||{}),name:g('name'),kind:g('kind'),venue:g('venue'),link:g('link'),leaderboard:g('leaderboard'),notes:g('notes'),days};
 }
 
 document.addEventListener('submit',async ev=>{
@@ -377,7 +380,7 @@ document.addEventListener('submit',async ev=>{
   if(f.classList.contains('compf')){
     const c=readCompForm(f);c.days=c.days.filter(d=>d.date).sort((a,b)=>a.date<b.date?-1:1);
     if(!c.name||!c.days.length){msg.textContent='Add a name and at least one date.';return}
-    if(c.link&&!/^https:\/\//.test(c.link)){msg.textContent='Links need to start with https://';return}
+    if((c.link&&!/^https:\/\//.test(c.link))||(c.leaderboard&&!/^https:\/\//.test(c.leaderboard))){msg.textContent='Links need to start with https://';return}
     btn.disabled=true;
     try{const r=await call('saveComp',c,S.pin);S.showCompForm=false;S.editComp=null;S.open=r.id;compForm();await load()}
     catch(e){btn.disabled=false;msg.textContent=e.message||'Could not save. Try again.'}

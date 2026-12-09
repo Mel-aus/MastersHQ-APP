@@ -12,7 +12,7 @@ const SETTINGS = {
 };
 /* ---- End of settings. You don't need to change anything below this line. ---- */
 
-const COMP_COLS = ['id', 'name', 'kind', 'venue', 'link', 'notes', 'days', 'updated'];
+const COMP_COLS = ['id', 'name', 'kind', 'venue', 'link', 'notes', 'days', 'updated', 'leaderboard'];
 const ENTRY_COLS = ['id', 'comp', 'name', 'team', 'format', 'partner', 'day', 'wave', 'division', 'result', 'notes', 'ts', 'key'];
 const CHEER_COLS = ['id', 'entry', 'from', 'msg', 'ts', 'key'];
 const MAX_ENTRIES = 3000;
@@ -45,7 +45,7 @@ function getBoard() {
   const comps = rows_('Comps', COMP_COLS).map(c => {
     let days = [];
     try { days = JSON.parse(c.days || '[]'); } catch (e) {}
-    return { id: c.id, name: c.name, kind: c.kind, venue: c.venue, link: c.link, notes: c.notes, days: days };
+    return { id: c.id, name: c.name, kind: c.kind, venue: c.venue, link: c.link, leaderboard: c.leaderboard, notes: c.notes, days: days };
   }).filter(c => c.id);
   const entries = rows_('Entries', ENTRY_COLS).filter(e => e.id).map(e => {
     const out = {};
@@ -157,8 +157,10 @@ function saveComp(c, pin) {
     if (!name || !days.length) throw new Error('Add a name and at least one date.');
     const link = str_(c.link, 300);
     if (link && !/^https:\/\//.test(link)) throw new Error('Links need to start with https://');
+    const board = str_(c.leaderboard, 300);
+    if (board && !/^https:\/\//.test(board)) throw new Error('Links need to start with https://');
     const id = c.id || (name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'comp') + '-' + Date.now().toString(36);
-    const row = [id, safe_(name), safe_(str_(c.kind, 40)), safe_(str_(c.venue, 120)), link, safe_(str_(c.notes, 600)), JSON.stringify(days), new Date().toISOString()];
+    const row = [id, safe_(name), safe_(str_(c.kind, 40)), safe_(str_(c.venue, 120)), link, safe_(str_(c.notes, 600)), JSON.stringify(days), new Date().toISOString(), board];
     const r = c.id ? findRow_(sh, c.id) : 0;
     if (r) sh.getRange(r, 1, 1, row.length).setNumberFormat('@').setValues([row]); else append_(sh, row);
     return { id: id };
@@ -247,7 +249,7 @@ function hash_(key) {
 /* ---------- Comps added by setup() the first time it runs ---------- */
 const SEED_COMPS = [
   {
-    id: 'hyrox-melbourne-2026', name: 'HYROX Melbourne', kind: 'HYROX',
+    id: 'hyrox-melbourne-2026', leaderboard: 'https://results.hyrox.com/', name: 'HYROX Melbourne', kind: 'HYROX',
     venue: 'Melbourne Convention and Exhibition Centre, South Wharf', link: 'https://hyrox.com/event/hyrox-melbourne/',
     notes: 'Session times below are from the provisional schedule. Exact wave times come with your ticket, so add yours once you have it.',
     days: [
@@ -259,7 +261,7 @@ const SEED_COMPS = [
     ]
   },
   {
-    id: 'hells-bells-2027', name: 'Hells Bells Mixed Pairs', kind: 'CrossFit',
+    id: 'hells-bells-2027', leaderboard: 'https://competitioncorner.net/events/19847/results', name: 'Hells Bells Mixed Pairs', kind: 'CrossFit',
     venue: 'CrossFit Bells Beach, 14b Castles Drive, Torquay', link: 'https://competitioncorner.net/events/19847',
     notes: 'Male/female pairs. Divisions: Rx, Intermediate, Everyday, Masters 40+. Heat times TBC.\nRegistration closes 30 December.',
     days: [
@@ -268,7 +270,7 @@ const SEED_COMPS = [
     ]
   },
   {
-    id: 'mhq-online-qualifier-2027', name: 'MastersHQ Online Qualifier', kind: 'CrossFit',
+    id: 'mhq-online-qualifier-2027', leaderboard: 'https://www.mastershq.com.au/leaderboard/', name: 'MastersHQ Online Qualifier', kind: 'CrossFit',
     venue: 'Online, done here at the gym', link: 'https://www.mastershq.com.au/',
     notes: 'For masters athletes 30+, RX and Intermediate, five-year age groups. Entry $42.50. Workouts are done at the gym and scores and video go in through Competition Corner. Top athletes go through to the Semi Finals.\nPick the day you plan to do it, or leave it as not sure yet.',
     days: [
@@ -277,31 +279,31 @@ const SEED_COMPS = [
     ]
   },
   {
-    id: 'og-teams-throwdown-2027', name: 'The OG Teams Throwdown', kind: 'CrossFit',
+    id: 'og-teams-throwdown-2027', leaderboard: 'https://competitioncorner.net/events/22859/results', name: 'The OG Teams Throwdown', kind: 'CrossFit',
     venue: 'CrossFit OG and FarmDog Brewing, Ocean Grove', link: 'https://competitioncorner.net/events/22859/details',
     notes: 'Teams of 4 (MMFF), Intermediate and RX, with events inside and outside the gym. $440 per team.\nRegistration closes 15 January.',
     days: [ { date: '2027-01-26', info: 'Australia Day public holiday. Times TBC' } ]
   },
   {
-    id: 'bgc-hyrox-sim-27-1', name: 'BGC HYROX Sim 27.1', kind: 'HYROX',
+    id: 'bgc-hyrox-sim-27-1', leaderboard: 'https://competitioncorner.net/events/23101/results', name: 'BGC HYROX Sim 27.1', kind: 'HYROX',
     venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23101/details',
     notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Open now. Heats are seeded from the HYROX time you enter.',
     days: [ { date: '2027-02-07', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
   },
   {
-    id: 'bgc-hyrox-sim-27-2', name: 'BGC HYROX Sim 27.2', kind: 'HYROX',
+    id: 'bgc-hyrox-sim-27-2', leaderboard: 'https://competitioncorner.net/events/23105/results', name: 'BGC HYROX Sim 27.2', kind: 'HYROX',
     venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23105/details',
     notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Opens 7am Sun 7 Feb. Heats are seeded from the HYROX time you enter.',
     days: [ { date: '2027-05-23', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
   },
   {
-    id: 'bgc-hyrox-sim-27-3', name: 'BGC HYROX Sim 27.3', kind: 'HYROX',
+    id: 'bgc-hyrox-sim-27-3', leaderboard: 'https://competitioncorner.net/events/23107/results', name: 'BGC HYROX Sim 27.3', kind: 'HYROX',
     venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23107/details',
     notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Opens 7am Sun 23 May. Heats are seeded from the HYROX time you enter.',
     days: [ { date: '2027-09-12', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
   },
   {
-    id: 'bgc-hyrox-sim-27-4', name: 'BGC HYROX Sim 27.4', kind: 'HYROX',
+    id: 'bgc-hyrox-sim-27-4', leaderboard: 'https://competitioncorner.net/events/23108/results', name: 'BGC HYROX Sim 27.4', kind: 'HYROX',
     venue: 'Ballarat Goldfields CrossFit, 11A Endeavour Way, Alfredton', link: 'https://competitioncorner.net/events/23108/details',
     notes: 'Our in-house HYROX race rehearsal. Half sim (8 x 500m runs, half stations) or Full sim (full race distances), in Open, Pro, Doubles and Relay.\nFull: $40 individual, $80 doubles, $120 relay. Half: $30 individual, $60 doubles, $120 relay. BGC members $15.\nRegistration: Opens 7am Sun 12 Sep. Heats are seeded from the HYROX time you enter.',
     days: [ { date: '2027-11-07', info: 'Check in from 7:30am. Half sim waves 9:00 to 10:40am. Full sim waves from 11:00am, last wave 2:00pm' } ]
@@ -323,13 +325,13 @@ const SEED_COMPS = [
     days: [ { date: '2027-02-27', info: 'Times TBC' } ]
   },
   {
-    id: 'diggers-oath-2027', name: 'The Diggers Oath', kind: 'CrossFit',
+    id: 'diggers-oath-2027', leaderboard: 'https://competitioncorner.net/events/23261/results', name: 'The Diggers Oath', kind: 'CrossFit',
     venue: 'PerFit CrossFit, 9/903 Doveton St North, Ballarat North', link: 'https://competitioncorner.net/events/23261/details',
     notes: 'Same sex pairs (M/M and F/F), one big day on the eve of ANZAC Day. Divisions: Beginner to Intermediate, RX and Masters 40+. $220 per team, with a $3,000 prize pool for the top RX and Masters teams.\nRegistration is open now and closes 17 April.',
     days: [ { date: '2027-04-24', info: 'Saturday. Heat times TBC' } ]
   },
   {
-    id: 'crossfit-open-2027', name: 'CrossFit Open 2027', kind: 'CrossFit',
+    id: 'crossfit-open-2027', leaderboard: 'https://games.crossfit.com/leaderboard/open/2027', name: 'CrossFit Open 2027', kind: 'CrossFit',
     venue: 'Online, done here at the gym', link: 'https://games.crossfit.com/open/overview',
     notes: 'Registration opens 7 January at games.crossfit.com. One workout a week for three weeks. Each one drops early Friday morning our time (Thursday in the US).\nAdd yourself to the week you are doing, and pop your score in as the finish time.',
     days: [
@@ -339,25 +341,25 @@ const SEED_COMPS = [
     ]
   },
   {
-    id: 'hyrox-brisbane-2027', name: 'HYROX Brisbane', kind: 'HYROX',
+    id: 'hyrox-brisbane-2027', leaderboard: 'https://results.hyrox.com/', name: 'HYROX Brisbane', kind: 'HYROX',
     venue: 'Brisbane Convention and Exhibition Centre, South Brisbane', link: 'https://hyrox.com/event/hyrox-brisbane/',
     notes: 'Session schedule is not out yet. Add your wave time once it comes with your ticket.',
     days: ['2027-03-31', '2027-04-01', '2027-04-02', '2027-04-03', '2027-04-04', '2027-04-05'].map(d => ({ date: d, info: 'Sessions TBC' }))
   },
   {
-    id: 'expo-games-melbourne-2027', name: 'EXPO Games Melbourne', kind: 'CrossFit',
+    id: 'expo-games-melbourne-2027', leaderboard: 'https://competitioncorner.net/events/22444/results', name: 'EXPO Games Melbourne', kind: 'CrossFit',
     venue: 'AusFitness Expo, Melbourne Convention and Exhibition Centre', link: 'https://competitioncorner.net/events/22444',
     notes: 'Live pairs competition on the show floor at the AusFitness Expo. FF and MM pairs, Intermediate and RX, capped at 24 pairs per division. $218 per pair, and you get free entry to the Expo all weekend. Registration closes 2 April.\nSame arena as the MastersHQ Victorian Semi Final, run as a separate competition. Come compete, volunteer or cheer on our crew.',
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
   },
   {
-    id: 'expo-games-sydney-2027', name: 'EXPO Games Sydney', kind: 'CrossFit',
+    id: 'expo-games-sydney-2027', leaderboard: 'https://competitioncorner.net/events/22443/results', name: 'EXPO Games Sydney', kind: 'CrossFit',
     venue: 'AusFitness Expo, ICC Sydney, Darling Harbour', link: 'https://competitioncorner.net/events/22443',
     notes: 'Back inside the AusFitness Expo Sydney. Divisions and schedule to be announced.',
     days: [ { date: '2027-09-18', info: 'Times TBC' }, { date: '2027-09-19', info: 'Times TBC' } ]
   },
   {
-    id: 'mhq-semi-vic-2027', name: 'MastersHQ Victorian Semi Final', kind: 'CrossFit',
+    id: 'mhq-semi-vic-2027', leaderboard: 'https://www.mastershq.com.au/leaderboard/', name: 'MastersHQ Victorian Semi Final', kind: 'CrossFit',
     venue: 'AusFitness Expo, Melbourne Convention and Exhibition Centre', link: 'https://www.mastershq.com.au/competitions/',
     notes: 'For masters athletes who qualify through the Online Qualifier. Runs in the same arena as EXPO Games Melbourne, as a separate competition.',
     days: [ { date: '2027-04-17', info: 'Times TBC' }, { date: '2027-04-18', info: 'Times TBC' } ]
@@ -375,7 +377,7 @@ const SEED_COMPS = [
     days: [ { date: '2027-07-17', info: 'Saturday: Elevate and Intermediate' }, { date: '2027-07-18', info: 'Sunday: Masters 35+, Hybrid and Advanced' } ]
   },
   {
-    id: 'mhq-championship-2027', name: 'MastersHQ Championship', kind: 'CrossFit',
+    id: 'mhq-championship-2027', leaderboard: 'https://www.mastershq.com.au/leaderboard/', name: 'MastersHQ Championship', kind: 'CrossFit',
     venue: 'Seaworks, Williamstown', link: 'https://www.mastershq.com.au/',
     notes: 'Invite only, for athletes who qualify through the Semi Finals.',
     days: [ { date: '2027-08-13', info: 'Times TBC' }, { date: '2027-08-14', info: 'Times TBC' }, { date: '2027-08-15', info: 'Times TBC' } ]
