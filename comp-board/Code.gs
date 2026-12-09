@@ -14,7 +14,10 @@ const SETTINGS = {
 
 const COMP_COLS = ['id', 'name', 'kind', 'venue', 'link', 'notes', 'days', 'updated'];
 const ENTRY_COLS = ['id', 'comp', 'name', 'team', 'format', 'partner', 'day', 'wave', 'division', 'result', 'notes', 'ts', 'key'];
+const CHEER_COLS = ['id', 'entry', 'from', 'msg', 'ts', 'key'];
 const MAX_ENTRIES = 3000;
+const MAX_CHEERS = 8000;
+const MAX_CHEERS_PER_ENTRY = 150;
 
 function doGet() {
   const t = HtmlService.createTemplateFromFile('Index');
@@ -29,6 +32,7 @@ function setup() {
   const ss = SpreadsheetApp.getActive();
   const comps = sheet_('Comps', COMP_COLS);
   sheet_('Entries', ENTRY_COLS);
+  sheet_('Cheers', CHEER_COLS);
   if (comps.getLastRow() < 2) {
     SEED_COMPS.forEach(c => append_(comps, COMP_COLS.map(k => k === 'days' ? JSON.stringify(c.days) : k === 'updated' ? new Date().toISOString() : (c[k] || ''))));
   }
@@ -48,7 +52,11 @@ function getBoard() {
     ENTRY_COLS.forEach(k => { if (k !== 'key') out[k] = e[k]; });
     return out;
   });
-  return { comps: comps, entries: entries };
+  const ids = {};
+  entries.forEach(e => { ids[e.id] = true; });
+  const cheers = rows_('Cheers', CHEER_COLS).filter(c => c.id && ids[c.entry])
+    .map(c => ({ id: c.id, entry: c.entry, from: c.from, msg: c.msg, ts: c.ts }));
+  return { comps: comps, entries: entries, cheers: cheers };
 }
 
 function checkPin(pin) {
@@ -93,8 +101,48 @@ function deleteEntry(id, key, pin) {
     const stored = sh.getRange(r, ENTRY_COLS.indexOf('key') + 1).getValue();
     if (!isAdmin_(pin) && (!key || stored !== hash_(key))) throw new Error('Only the person who added this entry, or the gym, can remove it.');
     sh.deleteRow(r);
+    removeCheers_([id]);
     return true;
   });
+}
+
+/** Good luck and congrats messages. Anyone with the link can send one; the sender or the gym can remove it. */
+function addCheer(entryId, from, msg) {
+  return locked_(() => {
+    const name = str_(from, 40), text = str_(msg, 160);
+    if (!name) throw new Error('Add your name so they know who it is from.');
+    if (!text) throw new Error('Write a message first.');
+    if (!findRow_(sheet_('Entries', ENTRY_COLS), entryId)) throw new Error('That entry was removed.');
+    const sh = sheet_('Cheers', CHEER_COLS);
+    if (sh.getLastRow() > MAX_CHEERS) throw new Error('The message board is full. Let the gym know.');
+    const n = sh.getLastRow() > 1 ? sh.getRange(2, 2, sh.getLastRow() - 1, 1).getValues().filter(r => r[0] === entryId).length : 0;
+    if (n >= MAX_CHEERS_PER_ENTRY) throw new Error('This athlete has a full inbox of good vibes already!');
+    const id = Utilities.getUuid().slice(0, 12), key = Utilities.getUuid();
+    append_(sh, [id, entryId, safe_(name), safe_(text), new Date().toISOString(), hash_(key)]);
+    return { id: id, key: key };
+  });
+}
+
+function deleteCheer(id, key, pin) {
+  return locked_(() => {
+    const sh = sheet_('Cheers', CHEER_COLS);
+    const r = findRow_(sh, id);
+    if (!r) return true;
+    const stored = sh.getRange(r, CHEER_COLS.indexOf('key') + 1).getValue();
+    if (!isAdmin_(pin) && (!key || stored !== hash_(key))) throw new Error('Only the person who sent this, or the gym, can remove it.');
+    sh.deleteRow(r);
+    return true;
+  });
+}
+
+function removeCheers_(entryIds) {
+  const sh = sheet_('Cheers', CHEER_COLS);
+  const n = sh.getLastRow() - 1;
+  if (n < 1 || !entryIds.length) return;
+  const set = {};
+  entryIds.forEach(i => { set[i] = true; });
+  const col = sh.getRange(2, 2, n, 1).getValues();
+  for (let i = col.length - 1; i >= 0; i--) if (set[col[i][0]]) sh.deleteRow(i + 2);
 }
 
 function saveComp(c, pin) {
@@ -125,7 +173,10 @@ function deleteComp(id, pin) {
     if (r) sh.deleteRow(r);
     const es = sheet_('Entries', ENTRY_COLS);
     const ids = es.getLastRow() > 1 ? es.getRange(2, 2, es.getLastRow() - 1, 1).getValues() : [];
-    for (let i = ids.length - 1; i >= 0; i--) if (ids[i][0] === id) es.deleteRow(i + 2);
+    const gone = [];
+    const allIds = es.getLastRow() > 1 ? es.getRange(2, 1, es.getLastRow() - 1, 1).getValues() : [];
+    for (let i = ids.length - 1; i >= 0; i--) if (ids[i][0] === id) { gone.push(String(allIds[i][0])); es.deleteRow(i + 2); }
+    removeCheers_(gone);
     return true;
   });
 }

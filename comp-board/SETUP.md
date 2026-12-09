@@ -15,7 +15,7 @@ The board runs free on your Google account. Your members open a normal web link 
 ## 3. Load your comps
 1. In the bar at the top of the editor, pick `setup` from the function list and press **Run**.
 2. Google will ask for permission the first time. Choose your account, then **Advanced > Go to Comp Board (unsafe) > Allow**. The "unsafe" wording is normal for scripts you write yourself; it only lets the script edit this one sheet.
-3. Back in the sheet you'll now see two tabs, **Comps** and **Entries**, with your comps loaded.
+3. Back in the sheet you'll now see three tabs, **Comps**, **Entries** and **Cheers** (the good luck messages), with your comps loaded.
 
 ## 4. Put it online
 1. In the editor, click **Deploy > New deployment**.
@@ -35,3 +35,4 @@ Open the link, scroll to **Gym staff**, enter your PIN, and copy the ready-made 
 - Members can edit or remove only their own entries, from the phone they added them on. If someone changes phones, a coach can update it with the PIN unlocked.
 - Google shows a small banner on the page saying it was made by a Google Apps Script user. That's standard and can't be removed on the free version.
 - The board refreshes itself every 45 seconds while it's open.
+- Good luck messages: anyone with the link can send one. The sender can remove their own, and with your PIN unlocked you can remove any message from the board. They are also listed in the Cheers tab of the sheet.
